@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/*====================
+Hero Section
+=====================*/
+
+.hero{
+    width:100%;
+    height:60vh;
+    background:
+    linear-gradient(grey,black),
+    url("../Image/leaf.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.Contact{
+    max-width:700px;
+}
+
+.Contact h1{
+    font-size:55px;
+    margin-bottom:15px;
+    color:orange;
+}
+
+.Contact h2{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.Contact p{
+    font-size:18px;
+    line-height:30px;
+    color:#f2f2f2;
+}
+
+
+/*====================
+Contact Section
+=====================*/
+
+.contact-section{
+    width:100%;
+    padding:80px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:50px;
+    background:#f7f8fc;
+}
+
+
+/*====================
+Left Side
+=====================*/
+
+.contact-info{
+    width:40%;
+}
+
+.contact-info h2{
+    font-size:40px;
+    color:#222;
+    margin-bottom:20px;
+}
+
+.contact-info>p{
+    color:#666;
+    line-height:28px;
+    margin-bottom:35px;
+}
+
+
+/*====================
+Info Box
+=====================*/
+
+.info-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.info-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.info-box h4{
+    color:orange;
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.info-box p{
+    color:#555;
+    font-size:17px;
+}
+
+
+/*====================
+Right Side
+=====================*/
+
+.contact-form{
+    width:60%;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.contact-form:hover{
+    transform:translateY(-5px);
+}
+
+.contact-form h2{
+    font-size:35px;
+    margin-bottom:30px;
+    color:#222;
+}
+
+
+/*====================
+Form
+=====================*/
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:orange;
+    box-shadow:0 0 10px rgba(255,165,0,.4);
+}
+
+
+/*====================
+Button
+=====================*/
+
+button{
+    width:220px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:orange;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    background:#222;
+    transform:translateY(-4px);
+}
+
+
+/*====================
+Responsive
+=====================*/
+
+@media(max-width:992px){
+
+.contact-section{
+    flex-direction:column;
+}
+
+.contact-info,
+.contact-form{
+    width:100%;
+}
+
+.Contact h1{
+    font-size:42px;
+}
+
+.Contact h2{
+    font-size:24px;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+    height:50vh;
+}
+
+.Contact h1{
+    font-size:35px;
+}
+
+.Contact h2{
+    font-size:20px;
+}
+
+.Contact p{
+    font-size:16px;
+}
+
+.contact-info h2,
+.contact-form h2{
+    font-size:30px;
+}
+
+button{
+    width:100%;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+<div class="Contact">
+
+<h1>Contact Us</h1>
+
+<h2>We're Here to Help You Learn</h2>
+
+<p>
+Have questions about courses, tutors, or enrollment?
+Our team is always ready to help you with the best support.
+Feel free to contact us anytime.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- Contact Section -->
+
+<section class="contact-section">
+
+<div class="contact-info">
+
+<h2>Get In Touch</h2>
+
+<p>
+We'd love to hear from you! Contact us for course details,
+technical support, tutor information, or any other query.
+</p>
+
+<div class="info-box">
+<h4>📧 Email</h4>
+<p>support@learnnest.com</p>
+</div>
+
+<div class="info-box">
+<h4>📞 Phone</h4>
+<p>+91 98765 43210</p>
+</div>
+
+<div class="info-box">
+<h4>📍 Address</h4>
+<p>Varanasi, Uttar Pradesh, India</p>
+</div>
+
+</div>
+
+
+
+<div class="contact-form">
+
+<h2>Send Message</h2>
+
+<form method="POST">
+    {%csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="tel" name="Number" placeholder="Phone Number">
+
+<input type="text" name="subject" placeholder="Subject">
+
+<textarea rows="6" name="message" placeholder="Write Your Message"></textarea>
+<br>
+
+ <button type="submit">Send message</button>
+
+
+</form>
+<br>
+<a href="{% url 'Contactdata' %}">
+    <button type="submit">Show data</button>
+
+</a>
+
+</div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>ALL CONTACT</h1>
+    <table border="1">
+<thead>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Subject</th>
+    <th>Message</th>
+    <th>Action</th>
+
+</tr>
+
+</thead>
+<tbody>
+
+{% for student in students %}
+<tr> 
+
+<td>{{student.id}}</td>
+<td>{{student.name}}</td>
+<td>{{student.email}}</td>
+<td>{{student.Number}}</td>
+<td>{{student.subject}}</td>
+<td>{{student.message}}</td>
+
+ <!-- Delete Button -->
+        <td>
+    <a href="{% url 'deletecontact' student.id %}">
+        Delete
+    </a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</body>
+</html>

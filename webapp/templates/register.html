@@ -1,0 +1,162 @@
+<html>
+    <head>
+        <style>
+         
+         * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+            }
+            
+            
+
+            body{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 20px;
+                background: url(https://static.vecteezy.com/system/resources/thumbnails/027/217/450/small/education-learning-concept-book-in-library-with-old-open-textbook-stack-piles-of-literature-text-archive-on-reading-desk-aisle-of-bookshelves-in-school-study-class-room-background-for-academic-photo.jpg);
+
+                background-size: 300% 300%;
+                animation: bgAnimation 8s ease infinite;
+            }
+           .Login{
+            width:100%;
+             max-width:420px;
+               padding:35px 30px;
+            background:rgba(255,255,255,.12);
+             border:1px solid rgba(255,255,255,.25);
+          backdrop-filter:blur(18px);
+           -webkit-backdrop-filter:blur(18px);
+                 border-radius:20px;
+             box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+       .Login h2{
+    text-align:center;
+    color:#fff;
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+form{
+    width:100%;
+}
+
+.inputBox{
+    margin-bottom:18px;
+}
+
+.inputBox input{
+    width:100%;
+    height:50px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    padding:0 15px;
+    font-size:16px;
+    background:rgba(255,255,255,.15);
+    color:#fff;
+    transition:.3s;
+}
+
+.inputBox input::placeholder{
+    color:rgba(255,255,255,.8);
+}
+
+.inputBox input:focus{
+    background:rgba(255,255,255,.25);
+    box-shadow:0 0 10px rgba(255,255,255,.3);
+}
+#btn{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+#btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(221,36,118,.5);
+}
+.group {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 15px;
+            }
+
+            .group a {
+                color: #444;
+                text-decoration: none;
+                font-size: 14px;
+                transition: .3s;
+            }
+
+            .group a:hover {
+                color: #ffd700;
+            }
+
+        </style>
+
+    </head>
+    <body>
+       <div class="Login">
+
+    <h2>Register</h2>
+
+   <form method="POST" action="">
+    {% csrf_token %}
+
+        <div class="inputBox">
+            <input type="text" name="name" id="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="inputBox">
+            <input type="text" name="username" id="username" placeholder="Username" required>
+        </div>
+
+        <div class="inputBox">
+            <input type="email" name="email" id="email" placeholder="Email Address" required>
+        </div>
+
+       
+
+        <div class="inputBox">
+            <input type="password" name="password" id="password" placeholder="Create Password" required>
+        </div>
+
+      
+
+       
+        <div class="inputBox">
+    <button type="submit" id="btn">Register</button>
+</div>
+
+    </form>
+    
+<br>
+
+<!--<a href="{% url 'RegisterData' %}">
+<button type="button">Show Data</button>
+</a>-->
+
+
+
+    <div class="group">
+        <a href="/login/">Already have an account? Login</a>
+    </div>
+
+</div>  <script>
+
+        </script>
+
+    </body>
+</html>

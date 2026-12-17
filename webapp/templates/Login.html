@@ -1,0 +1,198 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SignIn</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+            }
+
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 20px;
+                background: url(https://static.vecteezy.com/system/resources/thumbnails/027/217/450/small/education-learning-concept-book-in-library-with-old-open-textbook-stack-piles-of-literature-text-archive-on-reading-desk-aisle-of-bookshelves-in-school-study-class-room-background-for-academic-photo.jpg);
+
+                background-size: 300% 300%;
+                animation: bgAnimation 8s ease infinite;
+            }
+
+            /*@keyframes bgAnimation{
+        0%{
+            background-position:0% 50%;
+        }
+        50%{
+            background-position:100% 50%;
+        }
+        100%{
+            background-position:0% 50%;
+        }
+    }*/
+
+            .Login {
+                width: 100%;
+                max-width: 380px;
+                padding: 40px 30px;
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            }
+
+            .Login h2 {
+                text-align: center;
+                color: #fff;
+                margin-bottom: 30px;
+                font-size: 32px;
+                font-weight: 600;
+            }
+
+            .inputBox {
+                margin-bottom: 20px;
+            }
+
+            .inputBox input {
+                width: 100%;
+                height: 50px;
+                border: none;
+                outline: none;
+                border-radius: 10px;
+                padding: 0 15px;
+                font-size: 16px;
+                background: rgba(255, 255, 255, .15);
+                color: #fff;
+                transition: .3s;
+            }
+
+            .inputBox input::placeholder {
+                color: rgba(255, 255, 255, .8);
+            }
+
+            .inputBox input:focus {
+                background: rgba(255, 255, 255, .25);
+                box-shadow: 0 0 10px rgba(255, 255, 255, .3);
+            }
+
+            #btn{
+    width:100%;
+    height:50px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+            #btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(221, 36, 118, .5);
+            }
+
+            .group {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 15px;
+            }
+
+            .group a {
+                color: #444;
+                text-decoration: none;
+                font-size: 14px;
+                transition: .3s;
+            }
+
+            .group a:hover {
+                color: #ffd700;
+            }
+
+            /* Responsive */
+
+            @media(max-width:768px) {
+
+                .Login {
+                    max-width: 90%;
+                    padding: 35px 25px;
+                }
+
+                .Login h2 {
+                    font-size: 28px;
+                }
+            }
+
+            @media(max-width:480px) {
+
+                .Login {
+                    padding: 30px 20px;
+                }
+
+                .Login h2 {
+                    font-size: 24px;
+                }
+
+                .inputBox input {
+                    height: 45px;
+                    font-size: 15px;
+                }
+
+                #btn {
+                    font-size: 16px;
+                }
+
+                .group {
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 18px;
+                }
+            }
+        </style>
+
+    </head>
+
+    <body>
+        
+<div class="Login"> 
+    <h2>Login</h2>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <div class="inputBox"> 
+            <input type="text" name="username" id="username" placeholder="Username" required>
+        </div> 
+
+        <div class="inputBox"> 
+            <input type="password" name="password" id="password" placeholder="Password" required>
+        </div> 
+
+        <div class="inputBox"> 
+            <button type="submit" id="btn">Login</button> 
+        </div>
+
+    </form>
+
+    <div class="group"> 
+        <a href="#">Forget Password</a> 
+        <a href="{% url 'register' %}">Don't have an account? Create account</a> 
+    </div> 
+</div>
+
+      
+    </body>
+
+    </html>

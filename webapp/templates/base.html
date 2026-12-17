@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login as auth_login, logout
+from django.contrib import message
+
+//login 
+    <div class="Login">
+            <h2>Login</h2>
+            <div class="inputBox">
+                <input type="text" id="username" placeholder="Username">
+
+
+            </div>
+            <div class="inputBox">
+
+                <input type="password" id="password" placeholder="Password">
+            </div>
+           <div class="inputBox">
+      <button type="button" id="btn" class="log">Login</button>
+   </div>
+            <div class="group">
+                <a href="#">Forget Password</a>
+                <a href="/register">Don't have an account?Create account</a>
+            </div>
+        </div>
+          <!-- <script>
+
+            // Get Elements
+            const username = document.getElementById("username");
+            const password = document.getElementById("password");
+            const loginBtn = document.getElementById("btn");
+
+            // Demo User (Only First Time)
+            if (localStorage.getItem("user") == null) {
+
+                const user = {
+                    username: "admin",
+                    password: "12345"
+                };
+
+                localStorage.setItem("user", JSON.stringify(user));
+            }
+
+            // Login
+            loginBtn.addEventListener("click", function (e) {
+
+                e.preventDefault();
+
+                let user = JSON.parse(localStorage.getItem("user"));
+
+                if (username.value == "" || password.value == "") {
+                    alert("Please Fill All Fields");
+                    return;
+                }
+
+                if (username.value === user.username &&
+                    password.value === user.password) {
+
+                    alert("Login Successful");
+
+                    // Home Page Open
+                 
+                  window.location.href = "{% url 'index' %}";
+
+                } else {
+
+                    alert("Invalid Username or Password");
+
+                }
+
+            });
+
+        </script>-->
+        #f5f7fb
+        <!-- ================= Continue Learning ================= -->
+
+<div class="container-fluid mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3 class="fw-bold">📚 Continue Learning</h3>
+
+        <a href="#" class="text-decoration-none fw-bold">
+            View All →
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Course Card 1 -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="course-card">
+
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                class="img-fluid">
+
+                <div class="course-content">
+
+                    <h5>Python Programming</h5>
+
+                    <p>
+                        <i class="bi bi-person-fill"></i>
+                        Instructor : John Smith
+                    </p>
+
+                    <div class="progress">
+
+                        <div class="progress-bar bg-success"
+                        style="width:70%;">
+                        </div>
+
+                    </div>
+
+                    <small>70% Completed</small>
+
+                    <button class="continue-btn">
+
+                        ▶ Continue
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="course-card">
+
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                class="img-fluid">
+
+                <div class="course-content">
+
+                    <h5>HTML & CSS</h5>
+
+                    <p>
+
+                        <i class="bi bi-person-fill"></i>
+
+                        Instructor : Emma Watson
+
+                    </p>
+
+                    <div class="progress">
+
+                        <div class="progress-bar bg-info"
+                        style="width:85%;">
+                        </div>
+
+                    </div>
+
+                    <small>85% Completed</small>
+
+                    <button class="continue-btn">
+
+                        ▶ Continue
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="course-card">
+
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600"
+                class="img-fluid">
+
+                <div class="course-content">
+
+                    <h5>Django Development</h5>
+
+                    <p>
+
+                        <i class="bi bi-person-fill"></i>
+
+                        Instructor : David Miller
+
+                    </p>
+
+                    <div class="progress">
+
+                        <div class="progress-bar bg-warning"
+                        style="width:45%;">
+                        </div>
+
+                    </div>
+
+                    <small>45% Completed</small>
+
+                    <button class="continue-btn">
+
+                        ▶ Continue
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

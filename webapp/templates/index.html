@@ -1,0 +1,944 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learn Nest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+     crossorigin="anonymous"> 
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   
+    
+  <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(white,lightslategray);
+}
+ /* Navbar */
+
+       nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    background: lightslategray;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+}
+
+        .logo h2 {
+            color: white;
+        }
+        .logo span{
+            color:orange;
+        }
+
+        .logo p {
+            color: black;
+            font-size: 13px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color:peru;
+
+        }
+        /* Dropdown */
+.dropdown {
+    position: relative;
+    list-style: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 999;
+}
+
+.dropdown-menu li {
+    list-style: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+    width:60%;
+    background:orange;
+    color: white;
+    border-radius: 10px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/*navbar-end*/
+
+
+
+
+/* Hero */
+
+.main{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    min-height:90vh;
+    padding:40px;
+}
+
+.content{
+    max-width:500px;
+}
+
+.content h1{
+    font-size:50px;
+}
+
+.content span{
+    color:orange;
+}
+
+.content p{
+    margin:20px 0;
+    color:#555;
+    line-height:28px;
+}
+
+.btn1,.btn2{
+    display: inline-block;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:18px;
+}
+
+.btn1{
+    background:orange;
+    text-decoration: none;
+    color: #f8f9fa;
+
+}
+
+.btn2{
+    background:white;
+    color:black;
+    margin-left:10px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn1:hover{
+    transform: scale(1.08);
+}
+.btn2:hover{
+    transform:scale(1.08);
+}
+
+.image img{
+    height: 400px;
+    width:500px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+/* Features */
+        
+
+#box{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 60px 50px;
+    background: #f8f9fa;
+}
+
+/* Feature Card */
+
+.A1{
+    width: 260px;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+/* Icon */
+
+.A1 i{
+    font-size:90px;
+    color:black;
+    margin-bottom: 20px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* Heading */
+
+.A1 h5{
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+/* Paragraph */
+
+.A1 p{
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+}
+
+/* Hover Effect */
+
+.A1:hover{
+    background: hsl(208, 23%, 63%);
+    transform: translateY(-12px);
+    box-shadow: 0 12px 30px rgba(111,66,193,0.4);
+}
+
+.A1:hover i,
+.A1:hover h5,
+.A1:hover p{
+    color: white;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    #box{
+        padding:40px 20px;
+        gap:20px;
+    }
+
+    .A1{
+        width:100%;
+        max-width:350px;
+    }
+}
+
+
+
+/* Explore */
+
+.Explore{
+    background:white;
+    padding:80px 20px;
+    text-align:center;
+    width: 100%;
+    height: 500px;
+    padding-bottom: 30px;
+    
+    
+    
+}
+
+.Explore h1{
+    margin-bottom:20px;
+}
+
+.Explore p{
+    color:#555;
+    line-height:28px;
+    padding-bottom: 25px;
+}
+/*BOX2*/
+.BOX2{
+    padding: 80px 20px;
+    margin:auto;
+    justify-content: center;
+    text-align: center;
+    background-color: aliceblue;
+}
+.BOX2 h1{
+    
+margin-bottom: 20px;
+}
+.BOX2 p{
+    color: #555;
+    padding-bottom: 25px;
+    
+
+}
+/*IMAGE STYLE*/
+.mm{
+    height:80%;
+    width: 70%;
+    border-radius: 5px;
+    box-shadow: 0 0 10px;
+    transition: 5s;
+}
+.mm:hover{
+    transform:rotateY(360deg);
+    
+}
+/*BOX2*/
+ .BOX2{
+            padding:80px 20px;
+            text-align:center;
+            background-color:aliceblue;
+        }
+
+        .BOX2 h1{
+            margin-bottom:20px;
+        }
+
+        .BOX2 p{
+            color:#555;
+            padding-bottom:25px;
+        }
+
+    .mm1{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.teacher-card{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+    background:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    transition:.4s;
+    
+}
+
+.teacher-card:hover{
+    transform:translateY(-8px);
+}
+
+.teacher-card:hover .mm1{
+    transform:scale(1.08);
+}
+
+.teacher-info{
+    text-align:center;
+    padding:15px;
+}
+
+.teacher-info h5{
+    margin:0;
+    font-weight:700;
+    color:#333;
+}
+
+.teacher-info p{
+    margin:5px 0;
+    color:#666;
+    font-size:14px;
+}
+
+.rating{
+    display:inline-block;
+    background:orange;
+    color:#000;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    transition:.4s;
+}
+
+.teacher-card:hover .overlay{
+    opacity:1;
+}
+
+.profile-btn{
+    background:#6f42c1;
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.profile-btn:hover{
+    background:#fff;
+    color:#6f42c1;
+}
+IMAGE STYLE/
+.mm{
+    height:80%;
+    width: 70%;
+    border-radius: 5px;
+    box-shadow: 0 0 10px;
+    transition: 5s;
+}
+.mm:hover{
+    transform:rotateY(360deg);
+}
+.mm1{
+    height: 200px;;
+    width: 200px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px;
+    transition: 2s;
+}
+.mm1:hover{
+    transform:scale(1.3);
+}
+
+
+
+/*IMAGE STYLE*/
+
+    
+
+/*footer*/
+.footer{
+    text-align:center;
+    padding:60px;
+    background:black;
+    color:white;
+}
+
+.footer button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:goldenrod;
+    cursor:pointer;
+}
+.u{
+    text-align: center;
+}
+/*Footer*/
+.footer{
+    background:#0f172a;
+    color:white;
+    padding:60px 10% 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    margin:8px 0;
+}
+
+.footer-box a:hover{
+    color:#60a5fa;
+}
+
+.footer hr{
+    margin:30px 0 20px;
+    border:0;
+    border-top:1px solid #334155;
+}
+
+.copyright{
+    text-align:center;
+    color:#cbd5e1;
+}
+/*box3*/
+
+.BOX3{
+    padding: 80px 20px;
+    margin:auto;
+    justify-content: center;
+    text-align: center;
+    background-color:lightyellow;
+}
+.BOX3 h1{
+    
+margin-bottom: 20px;
+}
+.BOX3 p{
+    color: #555;
+    padding-bottom: 25px;
+}
+.top{
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+}
+.btn-sign{
+    color:white;
+    background-color: orange;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 20px;
+    }
+   .btn-sign:hover{
+ color: burlywood;
+ background-color: white;
+}
+</style>
+</head>
+  <body>
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<div class="container-fluid">
+    <div class="row">
+<div class="col-sm-12 p-0">
+               
+       <nav>
+
+        <div class="logo">
+            <h2><i class="bi bi-mortarboard-fill"></i>Learn<span>Nest</span></h2>
+            <p>Learn Anytime,Build Your Future.</p>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/tutors">Tutors</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/courses">Courses</a></li>
+            <li class="dropdown">
+             <a href="{% url 'contact' %}">Contact ▼</a>
+             <ul class="dropdown-menu">
+             <li><a href="/FAQ">FAQ</a></li>
+            <li><a href="Location.html">Location</a></li>
+             </ul>
+            </li>
+        </ul>
+          <a class="btn-sign" href="/login/">Login</a>
+       </nav>
+</div>
+    </div>
+    <div class="row">
+ <div class="col-sm-12">
+            
+<div class="main">
+
+<div class="content">
+
+<h1>
+Learn Without Limits<br>
+<span>Grow Your Skills</span>
+</h1>
+
+<br>
+
+<h4>#Trusted Online Tutor Platform</h4>
+
+<p>
+Join thousands of students learning from expert instructors through live classes,
+quizzes and certificates.
+</p>
+
+<a href="{% url 'register' %}" class="btn1">Register Now</a>
+<a href="{% url 'courses' %}" class="btn2">Start Learning</a>
+
+</div>
+
+<div class="image">
+<img src="{% static 'webapp2/Image/p1.jpg' %}" alt="">
+</div>
+</div>
+ </div>
+    </div>
+</section>
+
+    <div id="box">
+
+<div class="A1">
+    <i class="bi bi-person-square fs-1"></i>
+ <h5>Qualified Instructors</h5>
+    <p>Lorem ipsum dolor sit consectetur elit. Rem doloremque
+         soluta unde nobis iusto similique.</p>
+
+
+</div>
+<div class="A1">
+    <i class="bi bi-alarm-fill fs-1"></i>
+    <h5>24/7</h5>
+<p>Lorem ipsum dolor sit  consectetur  elit. Rem doloremque
+         soluta unde nobis iusto quos  similique</p>
+
+</div>
+<div class="A1"> 
+    <i class="bi bi-broadcast fs-1"></i>
+  <h5>Intractive smartboard</h5>
+    <p>Lorem ipsum dolor sit amet consectetur elit. Mollitia dicta, 
+        necessitatibus eligendi commodi suscipit.</p>
+</div>
+<div class="A1">
+    <i class="bi bi-people-fill fs-1"></i>
+
+    <h5>Live Sessions</h5>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+        Enim ratione ad voluptatum porro, explicabo beata</p>
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="Explore">
+
+  <h1><b>Explore By Subject</b></h1>
+
+ <p>
+ Whether you're diving into Computer Networks, Software Engineering,<br>
+ or the latest technologies, our subject-wise categories make learning easy.
+ </p>
+  
+    
+    
+    <div class="row" style="background-color: white; width:100%;">
+        <div class="col-sm-2 ">
+            <p class="u">SOFTWARE ENG.</p>
+          <img src="https://wallpaperaccess.com/full/3632416.png" class="mm">
+        </div>
+         <div class="col-sm-2 "> 
+             <p class="u">COMPUTER SCIENCE</p>
+            <img src="https://i.pinimg.com/originals/cf/ad/f8/cfadf83e655311303a68c0ec9105205f.jpg" class="mm">
+         </div>
+         <div class="col-sm-2">
+            <p class="u">DBMS</p>
+            <img src="https://image.shutterstock.com/image-photo/modern-dbms-system-interface-showing-260nw-2709932481.jpg" class="mm">
+             </div>
+         <div class="col-sm-2 ">
+            <p class="u">IOT</p>
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/071/518/867/small/woman-demonstrating-internet-of-things-iot-network-showcasing-smart-home-and-automobile-technology-integration-in-a-modern-office-setting-highlighting-innovation-and-connectivit-photo.jpg " class="mm">
+             </div>
+             <div class="col-sm-2">
+            <p class="u">DSUC</p>
+            <img src="https://www.mygreatlearning.com/blog/wp-content/uploads/2020/07/BLOG-Images_7-7-2020-06.png" class="mm">
+            </div>
+             
+             <div class="col-sm-2">
+                <p class="u">ANDROID</p>
+                <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YW5kcm9pZHxlbnwwfHwwfHx8MA==" class="mm">
+        
+            </div>
+     </div>
+</div>
+
+<div class="BOX2">
+    <h1>Made For Professionals <br>Delivering Quality Education</h1>
+
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Nihil architecto incidunt sed, hic delectus quibusdam maiores
+        excepturi ut iste ratione voluptatum exercitationem recusandae.
+    </p>
+
+<div class="container-fluid">
+    <div class="row justify-content-center g-5">
+
+        <!-- Teacher 1 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="teacher-card">
+                 <img src="{% static 'webapp2/Image/anshu.jpg.jpeg' %}" class="mm1">
+
+         <div class="teacher-info">
+                    <h5>Anshu</h5>
+                    <p>Python</p>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+
+                <div class="overlay">
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Teacher 2 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="teacher-card">
+
+                <img src="{% static 'webapp2/Image/saloni.jpg.jpeg' %}" class="mm1">
+
+                <div class="teacher-info">
+                    <h5>Saloni</h5>
+                    <p>Mern Stack</p>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+
+                <div class="overlay">
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Teacher 3 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="teacher-card">
+
+                <img src="{% static 'webapp2/Image/Sakshi.jpeg' %}" class="mm1">
+
+                <div class="teacher-info">
+                    <h5>Sakshi</h5>
+                    <p>Java</p>
+                    <span class="rating">⭐4.8</span>
+                </div>
+
+                <div class="overlay">
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Teacher 4 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="teacher-card">
+
+                <img src="{% static 'webapp2/Image/Muskan.jpg.jpeg' %}" class="mm1">
+
+                <div class="teacher-info">
+                    <h5>Muskan</h5>
+                    <p>HTML & CSS</p>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+
+                <div class="overlay">
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Teacher 5 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="teacher-card">
+
+                <img src="{% static 'webapp2/Image/Prachi.jpg.jpeg' %}" class="mm1">
+
+                <div class="teacher-info">
+                    <h5>Prachi</h5>
+                    <p>JavaScript</p>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+
+                <div class="overlay">
+                    <button class="profile-btn">View Profile</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+  
+  
+  
+<div class="BOX3">
+    <h1>Chosen By Thousands Of Learners <br>And Top Instructors 
+    </h1>
+    <br>
+    <p> Our platform brings together thousands of motivated learners and <br>
+        highlyrated tutors from arounds the world.<br>
+        </p> 
+        <div class="row mx-5">
+            <div class="col-lg-8 ">
+             <img src="{% static 'webapp2/Image/box3.jpj.jpg' %} "alt="" class="top">
+            
+           </div>
+           <div class="col-lg-4 mt-4 mt-lg-0">
+    <div class="bg-success bg-opacity-75 text-white rounded-4 p-4 h-100 d-flex flex-column">
+
+        <div>
+            <h4>Do you have formal teaching experience?</h4>
+
+            <p class="text-dark fs-6 mt-3">
+                Share your academic background and teaching history to help us
+                verify your profile. Experienced tutors gain more visibility
+                and trust among students.
+            </p>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="mt-auto pt-4">
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div class="fw-bold fs-5">
+                    Become a tutor on our platform
+                </div>
+
+                <div>
+                    <i class="bi bi-arrow-right bg-warning-subtle text-dark rounded-circle p-3"></i>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+            
+            </div>
+        
+        <div class="row g-4 mx-4 my-4">
+
+    <div class="col-md-4">
+        <div class="p-4 bg-dark-subtle text-dark-emphasis rounded-4 h-100">
+            <i class="bi bi-person-video3 fs-1"></i>
+            <h5 class="mt-3">Teach What You Love</h5>
+            <p>
+                Share your knowledge, connect with eager learners, and inspire growth
+                through flexible, personalized online tutoring sessions.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="p-4 bg-danger-subtle text-danger-emphasis rounded-4 h-100">
+            <i class="bi bi-people-fill fs-1"></i>
+            <h5 class="mt-3">Join a Global Community</h5>
+            <p>
+                Collaborate with expert tutors and students from around the world,
+                building your reputation and earning with flexibility.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="p-4 bg-warning-subtle text-warning-emphasis rounded-4 h-100">
+            <i class="bi bi-alarm fs-1"></i>
+            <h5 class="mt-3">Teach on Your Schedule</h5>
+            <p>
+                Enjoy complete freedom to set your own hours, manage your time,
+                and grow your tutoring practice from anywhere.
+            </p>
+        </div>
+    </div>
+
+</div>
+</div>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>LearnHub</h3>
+            <p>Learn new skills anytime, anywhere with our online learning platform.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="#courses">About</a>
+            <a href="#reviews">Tutors</a>
+            <a href="blog">blog</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 @learnNest.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+         2026 LearnNest. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+  </body>
+</html>

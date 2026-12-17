@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnNest Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+/* Sidebar */
+
+.sidebar{
+
+width:260px;
+height:100vh;
+background:orange;
+position:fixed;
+left:-260px;
+top:0;
+transition:.4s;
+overflow:auto;
+z-index:999;
+
+}
+
+.sidebar.show{
+
+left:0;
+
+}
+
+.logo{
+
+padding:20px;
+color:white;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.2);
+
+}
+
+.sidebar ul{
+
+list-style:none;
+padding:20px 0;
+
+}
+
+.sidebar ul li{
+
+padding:15px 25px;
+
+}
+
+.sidebar ul li a{
+
+text-decoration:none;
+color:white;
+display:block;
+font-size:17px;
+
+}
+
+.sidebar ul li:hover{
+
+background:rgba(255,255,255,.15);
+
+}
+
+.sidebar ul li i{
+
+margin-right:10px;
+
+}
+
+/* Navbar */
+
+
+.navbar{
+    height:70px;
+    background:lightslategrey;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav-left{
+    display:flex;
+    align-items:center;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+}
+
+.search-box{
+    width:280px;
+    border-radius:25px;
+}
+
+.profile-img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    cursor:pointer;
+}
+/* ================= Welcome Banner ================= */
+
+.welcome-banner{
+
+    margin:30px;
+    padding:50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-radius:25px;
+
+    background:linear-gradient(135deg,#bd79b4,#c091df,#9F67FF);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.banner-text{
+
+    width:60%;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.18);
+
+    color:#fff;
+
+    margin-bottom:20px;
+
+    font-size:15px;
+
+}
+
+.banner-text h1{
+
+    color:#fff;
+
+    font-size:48px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+.banner-text p{
+
+    color:#f2f2f2;
+
+    font-size:18px;
+
+    line-height:30px;
+
+    margin-bottom:30px;
+
+}
+
+.banner-btn{
+
+    display:flex;
+    gap:15px;
+
+}
+
+.btn1{
+
+    text-decoration:none;
+
+    background:#fff;
+
+    color:orange;
+
+    padding:14px 28px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.btn1:hover{
+
+    background:#ececec;
+
+}
+
+.btn2{
+
+    text-decoration:none;
+
+    border:2px solid white;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:30px;
+
+    transition:.3s;
+
+}
+
+.btn2:hover{
+
+    background:white;
+
+    color:orange;
+
+}
+
+.banner-image img{
+
+    width:430px;
+    border-radius: 20px;
+    box-shadow:4px 8px 20px rgba(223, 220, 220, 0.918);
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.welcome-banner{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.banner-text{
+
+width:100%;
+
+}
+
+.banner-image img{
+
+margin-top:30px;
+
+width:220px;
+
+}
+
+.banner-text h1{
+
+font-size:34px;
+
+}
+
+}   
+/* ================= Statistics Cards ================= */
+
+.stats-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    gap:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.stats-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+}
+
+.icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    color:#fff;
+
+}
+
+/* Icon Colors */
+
+.purple{
+
+    background:#6C63FF;
+
+}
+
+.blue{
+
+    background:#2196F3;
+
+}
+
+.green{
+
+    background:#00C853;
+
+}
+
+.orange{
+
+    background:#FF9800;
+
+}
+
+.content h3{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+
+}
+
+.content p{
+
+    margin:0;
+
+    color:#666;
+
+    font-size:17px;
+
+} 
+/* Continue Learning */
+
+.course-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.course-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.course-card img{
+
+    width:100%;
+
+    height:200px;
+
+    object-fit:cover;
+
+}
+
+.course-content{
+
+    padding:20px;
+
+}
+
+.course-content h5{
+
+    font-weight:bold;
+
+}
+
+.course-content p{
+
+    color:#666;
+
+    margin:12px 0;
+
+}
+
+.progress{
+
+    height:8px;
+
+    border-radius:20px;
+
+}
+
+.continue-btn{
+
+    margin-top:20px;
+
+    width:100%;
+
+    background:orange;
+
+    color:white;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.continue-btn:hover{
+
+    background:orange;
+
+}   
+/* ================= Dynamic Student Profile ================= */
+
+.student-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.profile-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: orange;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.student-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 18px;
+}
+
+.student-name strong {
+    font-size: 14px;
+    color: #222;
+}
+
+.student-name small {
+    color: #777;
+    font-size: 12px;
+}
+
+
+    </style>
+</head>
+<body>
+
+
+   <!-- ================= Sidebar ================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <h3>📚 LearnNest</h3>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'my-course' %}">
+                <i class="bi bi-book"></i> My Courses
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'live-classes' %}">
+                <i class="bi bi-camera-video"></i> Live Classes
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'assignments' %}">
+                <i class="bi bi-journal-text"></i> Assignments
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'quiz' %}">
+                <i class="bi bi-patch-question"></i> Quiz
+            </a>
+        </li>
+
+       <li>
+    <a href="{% url 'my-certificates' %}">
+        <i class="bi bi-award"></i> My Certificates
+    </a>
+    </li>
+
+        <li>
+            <a href="{% url 'wishlist' %}">
+                <i class="bi bi-heart"></i> Wishlist
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'profile' %}">
+                <i class="bi bi-person-circle"></i> Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'setting' %}">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ================= Navbar ================= -->
+
+<nav class="navbar bg-warning-subtle shadow">
+
+    <!-- Left Side -->
+    <div class="nav-left">
+
+        <button class="btn btn-warning" id="menu-btn">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <h4 class="ms-3 mb-0">📚 LearnNest</h4>
+
+    </div>
+
+
+    <!-- Right Side -->
+    <div class="nav-right">
+
+        <!-- Search -->
+        <form class="d-flex me-3">
+
+            <input
+                class="form-control search-box"
+                type="search"
+                placeholder="Search Courses..."
+            >
+
+        </form>
+
+
+        <!-- Dark Mode -->
+        <button class="btn btn-light me-2">
+            <i class="bi bi-moon"></i>
+        </button>
+
+
+        <!-- Notification -->
+        <button class="btn btn-light me-2">
+            <i class="bi bi-bell"></i>
+        </button>
+
+
+        <!-- Student Profile -->
+        <div class="student-profile">
+
+            <div class="profile-circle">
+                {{ request.user.first_name|first|upper }}
+            </div>
+
+            <div class="student-name">
+
+                <strong>
+                    {{ request.user.first_name }}
+                </strong>
+
+                <small>
+                    Student
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+<!-- ================= Welcome Banner ================= -->
+
+<section class="welcome-banner">
+
+    <div class="banner-text">
+
+        <span class="tag">
+    👋 Welcome Back, {{ request.user.first_name }}!
+</span>
+
+        <h1>Keep Learning,<br>Keep Growing 🚀</h1>
+
+        <p>
+            Continue learning and build skills for a successful career.
+            Explore expert-led courses, attend live classes, complete quizzes,
+            and earn certificates to achieve your goals.
+        </p>
+
+        <div class="banner-btn">
+
+            <a href="#" class="btn1">
+                ▶ Continue Learning
+            </a>
+
+            <a href="#" class="btn2">
+                Explore Courses
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="banner-image">
+
+        <img src="https://thumbs.dreamstime.com/b/college-student-using-mobile-phone-online-class-close-up-blank-screen-marketing-manager-surfing-internet-to-find-224762492.jpg" alt="Student">
+
+    </div>
+
+</section>
+
+<!-- ================= -----Statistics Cards----- ================= -->
+
+<div class="container-fluid mt-4">
+
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="icon purple">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+
+                <div class="content">
+
+                    <h3>06</h3>
+
+                    <p>My Courses</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="col-xl-3 col-lg-6 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="icon blue">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div class="content">
+
+                    <h3>75%</h3>
+
+                    <p>Learning Progress</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="col-xl-3 col-lg-6 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="icon green">
+                    <i class="bi bi-award-fill"></i>
+                </div>
+
+                <div class="content">
+
+                    <h3>02</h3>
+
+                    <p>Certificates</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 4 -->
+
+        <div class="col-xl-3 col-lg-6 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="icon orange">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <div class="content">
+
+                    <h3>03</h3>
+
+                    <p>Assignments</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= Continue Learning ================= -->
+
+<div class="container-fluid mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3 class="fw-bold">📚 Continue Learning</h3>
+
+        <a href="#" class="text-decoration-none fw-bold">
+            View All →
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for course in courses %}
+
+        <div class="col-lg-4 col-md-6">
+
+            
+<div class="course-card">
+
+    <img src="{{ course.image }}"
+         class="img-fluid"
+         alt="{{ course.title }}">
+
+    <div class="course-content">
+
+        <h5>{{ course.title }}</h5>
+
+        <p>
+            <i class="bi bi-person-fill"></i>
+            Instructor : {{ course.instructor }}
+        </p>
+
+       <div class="progress">
+
+    <div class="progress-bar bg-success"style="width: {{ course.progress }}%;">
+    </div>
+
+</div>
+
+        <small>
+            {{ course.progress }}% Completed
+        </small>
+
+        <button class="continue-btn">
+            ▶ Continue
+        </button>
+
+    </div>
+
+</div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+                No courses available yet.
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+const menu=document.getElementById("menu-btn");
+const sidebar=document.getElementById("sidebar");
+
+menu.onclick=()=>{
+
+sidebar.classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>

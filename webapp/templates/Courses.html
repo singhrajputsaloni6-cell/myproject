@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - SmartLearn Academy</title>
+    <link rel="stylesheet" href="course.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+    
+    body{
+    margin:0;
+    padding: 0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+header{
+    height: 300px;
+    background:linear-gradient(grey,black);
+   color: white;
+    text-align:center;
+    padding:20px;
+}
+
+.course-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin:40px;
+}
+
+.course-box{
+    width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.course-box h2{
+    color:paleturquoise;
+}
+
+.course-box p{
+    color:#555;
+}
+
+.btn{
+    display:block;
+    width:180px;
+    margin:30px auto;
+    text-align:center;
+    text-decoration:none;
+    background:goldenrod;
+    color:wheat;
+    padding:1px;
+    border-radius:8px;
+}
+
+.btn:hover{
+    background:goldenrod;
+}
+.Explore{
+    
+    padding:80px 20px;
+    text-align:center;
+    width: 100%;
+    height: 500px;
+    padding-bottom: 30px;
+    
+    
+    
+}
+
+.Explore h1{
+    margin-bottom:20px;
+}
+
+.Explore p{
+    color:#555;
+    line-height:28px;
+      padding-bottom: 25px;
+      }
+      .span{
+        color: goldenrod;
+      }
+      /* Navbar */ 
+      nav {
+            height: 20%;
+            background:lightslategray;
+            padding: 0px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo h2 {
+            color: white;
+        }
+
+        .logo p {
+            color: black;
+            font-size: 13px;
+        }
+        .logo span{
+            color: orange;
+             }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: orange;
+        }
+        /* Dropdown */
+.dropdown {
+    position: relative;
+    list-style: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 999;
+}
+
+.dropdown-menu li {
+    list-style: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+    width:60%;
+    background:orange;
+    color: white;
+    border-radius: 10px;
+}
+
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/*navend*/
+
+
+           /*Footer*/
+
+.footer{
+    background:#0f172a;
+    color:white;
+    padding:60px 10% 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    margin:8px 0;
+}
+
+.footer-box a:hover{
+    color:#60a5fa;
+}
+
+.footer hr{
+    margin:30px 0 20px;
+    border:0;
+    border-top:1px solid #334155;
+}
+
+.copyright{
+    text-align:center;
+    color:#cbd5e1;
+}
+.btn-sign{
+    color:white;
+    background-color: orange;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 20px;
+    }
+.btn-sign:hover{
+ color: burlywood;
+ background-color: white;
+}
+    </style>
+
+
+</style>
+
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        cintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+         <nav>
+
+        <div class="logo">
+            <h2><i class="bi bi-mortarboard-fill"></i>Learn<span>Nest</span></h2>
+            <p>Learn Anytime,Build Your Future.</p>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/About">About</a></li>
+            <li><a href="/tutors">Tutors</a></li>
+            <li><a href="/blog">Blog</a></li>
+              <li class="dropdown">
+             <a href="{% url 'contact' %}">Contact ▼</a>
+             <ul class="dropdown-menu">
+             <li><a href="/FAQ">FAQ</a></li>
+            <li><a href="Location.html">Location</a></li>
+             </ul>
+            </li>
+          
+        </ul>
+         <a class="btn-sign" href="{% url 'login' %}">Login</a>
+    </nav>
+
+
+        
+
+<header>
+<div class="Explore">
+
+  <h1 style="font-size: 60px;"><b>Explore By Subject</b></h1>
+
+ <p style="color: bisque;">
+ Whether you're diving into Computer Networks, Software Engineering,<br>
+ or the latest technologies, our subject-wise categories make learning easy.
+ </p>
+
+   
+</header>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="course-container">
+
+    
+{% for course in courses %}
+
+<div class="course-box
+    {% cycle 'bg-warning-subtle' 'bg-danger-subtle text-danger-emphasis' 'bg-success-subtle text-success-emphasis' 'bg-primary-subtle text-primary-emphasis' %}">
+
+    <h2 style="color: cadetblue;">
+        {{ course.title }}
+    </h2>
+
+    <p>
+        {{ course.description }}
+    </p>
+
+    {% if course.image %}
+        <img src="{{ course.image.url }}"
+             alt="{{ course.title }}"
+             style="width:100%; height:140px; object-fit:cover; border-radius:8px;">
+    {% endif %}
+
+    {% if user.is_authenticated %}
+
+        <form method="POST" action="{% url 'enroll-course' course.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn">
+                Enroll Now
+            </button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}" class="btn">
+            Login to Enroll
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<div class="course-box">
+    <h2>No Courses Available</h2>
+    <p>Courses will be added soon.</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="{% url 'index' %}" class="btn">Back to Home</a>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>LearnHub</h3>
+            <p>Learn new skills anytime, anywhere with our online learning platform.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#courses">About</a>
+            <a href="#reviews">Tutors</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 @learnNest.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+         2026 LearnNest. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
